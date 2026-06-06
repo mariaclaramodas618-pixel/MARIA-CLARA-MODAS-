@@ -1,0 +1,167 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+:root {
+    --color-vinho: #700000;
+    --color-vinho-hover: #550000;
+    --color-vinho-light: #8b0000;
+    --color-dourado: #D4AF37;
+    --color-dourado-hover: #bda030;
+    --color-dourado-light: #f3e5ab;
+    --color-escuro: #1a1a1a;
+    --color-cinza: #4a4a4a;
+    --color-claro: #fcfbf7;
+    --color-branco: #ffffff;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--color-claro);
+    color: var(--color-escuro);
+    scroll-behavior: smooth;
+}
+
+h1, h2, h3, h4, .font-elegante {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Scrollbar personalizada premium */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--color-claro);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--color-vinho);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-vinho-hover);
+}
+
+/* Glassmorphism Classes */
+.glass-header {
+    background: rgba(112, 0, 0, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.glass-card {
+    background: var(--color-branco);
+    border: 1px solid rgba(212, 175, 55, 0.1);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(112, 0, 0, 0.08);
+    border-color: rgba(212, 175, 55, 0.4);
+}
+
+/* Efeito Dourado Metálico */
+.text-gold-gradient {
+    background: linear-gradient(135deg, #f5d77f 0%, #D4AF37 50%, #bda030 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.bg-gold-gradient {
+    background: linear-gradient(135deg, #f5d77f 0%, #D4AF37 50%, #bda030 100%);
+}
+
+.btn-gold {
+    background: linear-gradient(135deg, #f5d77f 0%, #D4AF37 50%, #bda030 100%);
+    color: var(--color-vinho);
+    font-weight: 700;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+}
+
+.btn-gold:hover {
+    background: linear-gradient(135deg, #ffffff 0%, #f5d77f 50%, #D4AF37 100%);
+    transform: scale(1.02);
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.3);
+}
+
+.btn-vinho {
+    background: var(--color-vinho);
+    color: var(--color-branco);
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.btn-vinho:hover {
+    background: var(--color-vinho-hover);
+    border-color: var(--color-dourado);
+    transform: scale(1.02);
+}
+
+/* Carousel de Banners */
+.banner-slide {
+    min-width: 100%;
+    height: 480px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.banner-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(26,26,26,0.85) 100%);
+}
+
+/* Carrossel de fotos no detalhe do produto */
+.product-image-carousel {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1;
+}
+
+.product-image-track {
+    display: flex;
+    transition: transform 0.3s ease-in-out;
+    height: 100%;
+}
+
+.product-image-slide {
+    min-width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Seções de Categorias com títulos elegantes */
+.category-title {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 8px;
+}
+
+.category-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background-color: var(--color-dourado);
+}
+
+/* Responsividade de Imagens de Destaque */
+@media (max-width: 768px) {
+    .banner-slide {
+        height: 320px;
+    }
+}
+
+/* Animações de Fade */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.4s ease forwards;
+}
